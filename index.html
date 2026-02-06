@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoGear Pro - Главная</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Additional homepage styles */
+        .promo-banner { 
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%); 
+            color: white; 
+            padding: 25px 0; 
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .promo-banner::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'><defs><pattern id='grain' width='100' height='20' patternUnits='userSpaceOnUse'><circle cx='5' cy='10' r='1' fill='rgba(255,255,255,0.1)' opacity='0.3'/></pattern></defs><rect width='100' height='20' fill='url(%23grain)'/></svg>");
+            animation: grain 2s steps(10) infinite;
+        }
+        @keyframes grain { 0%, 100% { transform: translate(0, 0); } 10% { transform: translate(-5%, 1%); } 20% { transform: translate(-15%, 2%); } 30% { transform: translate(5%, -1%); } 40% { transform: translate(-5%, 5%); } 50% { transform: translate(-15%, 2%); } 60% { transform: translate(15%, 0); } 70% { transform: translate(3%, 1%); } 80% { transform: translate(-15%, 4%); } 90% { transform: translate(4%, 5%); } }
+        .promo-text { font-size: 1.3rem; font-weight: 500; max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+        .promo-highlight { font-size: 1.6rem; font-weight: 800; }
+        .categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; margin: 60px 0; }
+        .category-card { text-align: center; padding: 40px 20px; border-radius: var(--border-radius); background: var(--color-white); transition: all var(--transition-speed); box-shadow: 0 5px 15px rgba(0,0,0,0.05); position: relative; overflow: hidden; }
+        .category-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--color-primary), var(--color-primary-dark)); }
+        .category-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .category-icon { font-size: 4rem; margin-bottom: 20px; }
+        .category-card h3 { font-size: 1.3rem; margin-bottom: 10px; color: var(--color-dark); }
+        .category-count { color: var(--color-text-light); font-size: 0.95rem; }
+        .deals-section { background: linear-gradient(135deg, var(--color-white) 0%, var(--color-gray) 100%); }
+        .deals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .deal-card { background: var(--color-white); border-radius: var(--border-radius); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: transform var(--transition-speed); position: relative; }
+        .deal-card::before { content: '−45%'; position: absolute; top: 20px; right: 20px; background: var(--color-primary); color: white; padding: 8px 16px; border-radius: 20px; font-weight: 700; font-size: 0.9rem; z-index: 2; }
+        .deal-card:hover { transform: translateY(-10px); }
+        .deal-img { height: 220px; background: linear-gradient(45deg, #f8f9fa, #e9ecef); display: flex; align-items: center; justify-content: center; font-size: 3.5rem; color: #6c757d; position: relative; }
+        .deal-price { position: absolute; bottom: 15px; left: 20px; background: rgba(0,0,0,0.8); color: white; padding: 8px 16px; border-radius: 20px; font-weight: 700; }
+        .deal-price del { font-size: 0.9rem; opacity: 0.8; margin-right: 8px; }
+        .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 60px; }
+        .option-card { background: var(--color-white); padding: 35px 25px; border-radius: var(--border-radius); text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: all var(--transition-speed); border-top: 4px solid transparent; }
+        .option-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.12); border-top-color: var(--color-primary); }
+        .option-icon { font-size: 3.5rem; margin-bottom: 20px; background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        @media (max-width: 768px) { .promo-text { font-size: 1.1rem; } .promo-highlight { font-size: 1.3rem; } .categories-grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <a href="index.html" class="logo">AutoGear<span>Pro</span></a>
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li><a href="index.html" class="nav__link active">Главная</a></li>
+                        <li><a href="catalog.html" class="nav__link">Каталог</a></li>
+                        <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+                    </ul>
+                </nav>
+                <div class="header__actions">
+                    <div class="cart-icon-wrap">
+                        <a href="cart.html" class="cart-icon">🛒</a>
+                        <span class="cart-count">0</span>
+                    </div>
+                    <div class="mobile-toggle">☰</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="hero" style="background: linear-gradient(135deg, var(--color-dark) 0%, #2c3e50 100%), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23333" width="1200" height="600"/><circle fill="%23ff6b00" opacity="0.1" cx="200" cy="150" r="80"/><circle fill="%23ff6b00" opacity="0.05" cx="1000" cy="400" r="120"/></svg>'); background-size: cover; background-position: center; padding: 140px 0; color: white; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 3.8rem; font-weight: 800; margin-bottom: 25px; max-width: 900px; margin-left: auto; margin-right: auto; line-height: 1.2;">Все автозапчасти для вашего автомобиля за 1 клик</h1>
+            <p style="font-size: 1.4rem; margin-bottom: 45px; opacity: 0.95; max-width: 700px; margin-left: auto; margin-right: auto;">🔥 50 000+ товаров • Оригинал и аналог • Подбор по VIN • Гарантия 12 месяцев</p>
+            
+            <!-- Enhanced VIN Search -->
+            <div style="max-width: 700px; margin: 0 auto; background: rgba(255,255,255,0.95); padding: 30px; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
+                <div class="form-group">
+                    <label class="form-label" style="color: var(--color-dark); font-size: 1.2rem; font-weight: 600; margin-bottom: 15px; display: block;">
+                        🚗 Введите VIN вашего автомобиля для точного подбора
+                    </label>
+                    <div style="display: flex; gap: 15px; align-items: center;">
+                        <input type="text" class="form-input" placeholder="17-значный VIN-код (например: JTMBFREV9H5081234)" style="flex: 1; padding: 18px; font-size: 1.1rem; background: white;">
+                        <button class="btn btn-primary" style="white-space: nowrap; min-width: 180px; padding: 18px 30px; font-size: 1.1rem; box-shadow: 0 8px 25px rgba(255,107,0,0.4);">
+                            🔍 Найти запчасти
+                        </button>
+                    </div>
+                    <div style="margin-top: 15px; font-size: 0.9rem; color: #666; text-align: center;">
+                        Не знаете VIN? <a href="#" style="color: var(--color-primary);">Введите марку авто</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMO BANNER -->
+    <section class="promo-banner">
+        <div class="promo-text">
+            🎉 <span class="promo-highlight">Скидка 15% на первый заказ</span> по промокоду <strong>GEAR15</strong> • Бесплатная доставка от 5000₽ • 30 000+ товаров в наличии
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Популярные категории</h2>
+            <div class="categories-grid">
+                <a href="catalog.html" class="category-card">
+                    <div class="category-icon">🔧</div>
+                    <h3>Двигатель и трансмиссия</h3>
+                    <div class="category-count">12 847 товаров</div>
+                </a>
+                <a href="catalog.html" class="category-card">
+                    <div class="category-icon">🛞</div>
+                    <h3>Ходовая часть</h3>
+                    <div class="category-count">8 934 товара</div>
+                </a>
+                <a href="catalog.html" class="category-card">
+                    <div class="category-icon">🛑</div>
+                    <h3>Тормозная система</h3>
+                    <div class="category-count">6 542 товара</div>
+                </a>
+                <a href="catalog.html" class="category-card">
+                    <div class="category-icon">🔋</div>
+                    <h3>Электрика</h3>
+                    <div class="category-count">4 128 товаров</div>
+                </a>
+                <a href="catalog.html" class="category-card">
+                    <div class="category-icon">🛢️</div>
+                    <h3>Масла и жидкости</h3>
+                    <div class="category-count">2 847 товаров</div>
+                </a>
+                <a href="catalog.html" class="category-card">
+                    <div class="category-icon">💡</div>
+                    <h3>Оптика</h3>
+                    <div class="category-count">1 892 товара</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- HITS SECTION (Enhanced) -->
+    <section class="section deals-section">
+        <div class="container">
+            <h2 class="section-title">🔥 Суперпредложения недели</h2>
+            <div class="deals-grid">
+                <div class="deal-card">
+                    <div class="deal-img">🔧</div>
+                    <div class="deal-price">5 990 ₽ <del>10 900 ₽</del></div>
+                    <div class="product-card__body" style="padding: 25px;">
+                        <h3 style="font-size: 1.15rem; margin-bottom: 12px;">Комплект ГРМ + Помпа INA</h3>
+                        <div style="color: var(--color-text-light); font-size: 0.9rem; margin-bottom: 18px;">VW Golf 6 • 1.4 TSI</div>
+                        <button class="btn btn-primary js-add-to-cart" style="width: 100%;" 
+                                data-id="10" data-title="Комплект ГРМ + Помпа INA" data-price="5990" data-img="🔧">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+                <div class="deal-card">
+                    <div class="deal-img">🛞</div>
+                    <div class="deal-price">12 400 ₽ <del>22 000 ₽</del></div>
+                    <div class="product-card__body" style="padding: 25px;">
+                        <h3 style="font-size: 1.15rem; margin-bottom: 12px;">Амортизаторы Bilstein B4</h3>
+                        <div style="color: var(--color-text-light); font-size: 0.9rem; margin-bottom: 18px;">BMW 3-Series E90</div>
+                        <button class="btn btn-primary js-add-to-cart" style="width: 100%;" 
+                                data-id="11" data-title="Амортизаторы Bilstein B4" data-price="12400" data-img="🛞">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+                <div class="deal-card">
+                    <div class="deal-img">🛑</div>
+                    <div class="deal-price">3 290 ₽ <del>6 200 ₽</del></div>
+                    <div class="product-card__body" style="padding: 25px;">
+                        <h3 style="font-size: 1.15rem; margin-bottom: 12px;">Диски Brembo 320mm</h3>
+                        <div style="color: var(--color-text-light); font-size: 0.9rem; margin-bottom: 18px;">Передние • Перфорация</div>
+                        <button class="btn btn-primary js-add-to-cart" style="width: 100%;" 
+                                data-id="12" data-title="Диски Brembo 320mm" data-price="3290" data-img="🛑">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADVANTAGES (Enhanced) -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Почему 25 000+ клиентов выбирают AutoGear Pro</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; text-align: center;">
+                <div>
+                    <div style="font-size: 4rem; margin-bottom: 25px;">⭐ 4.9</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 15px; color: var(--color-dark);">Рейтинг</h3>
+                    <p>98% положительных отзывов на Яндекс.Маркете</p>
+                </div>
+                <div>
+                    <div style="font-size: 4rem; margin-bottom: 25px;">🚚 1-2</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 15px; color: var(--color-dark);">Дня доставка</h3>
+                    <p>По всей России. Курьер или самовывоз</p>
+                </div>
+                <div>
+                    <div style="font-size: 4rem; margin-bottom: 25px;">💰 5000₽</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 15px; color: var(--color-dark);">Бесплатно</h3>
+                    <p>Доставка по России от 5000 рублей</p>
+                </div>
+                <div>
+                    <div style="font-size: 4rem; margin-bottom: 25px;">📦 50 000+</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 15px; color: var(--color-dark);">В наличии</h3>
+                    <p>Огромный склад в Челябинске</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OPTIONS SECTION -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Удобные опции для вас</h2>
+            <div class="options-grid">
+                <div class="option-card">
+                    <div class="option-icon">🔍</div>
+                    <h3>Подбор по VIN</h3>
+                    <p>Введите VIN-код и получите точный список совместимых запчастей для вашего авто</p>
+                </div>
+                <div class="option-card">
+                    <div class="option-icon">📱</div>
+                    <h3>WhatsApp консультация</h3>
+                    <p>Быстрая помощь менеджера в WhatsApp. Фото, артикулы, подбор</p>
+                </div>
+                <div class="option-card">
+                    <div class="option-icon">🔄</div>
+                    <h3>Возврат 30 дней</h3>
+                    <p>Если не подошло — вернем деньги или обменяем без вопросов</p>
+                </div>
+                <div class="option-card">
+                    <div class="option-icon">🏪</div>
+                    <h3>Самовывоз</h3>
+                    <p>Бесплатный самовывоз из Челябинска. Проверьте товар на месте</p>
+                </div>
+                <div class="option-card">
+                    <div class="option-icon">💳</div>
+                    <h3>0% рассрочка</h3>
+                    <p>Платите частями без переплат на 3, 6, 12 месяцев</p>
+                </div>
+                <div class="option-card">
+                    <div class="option-icon">🎁</div>
+                    <h3>Подарок к заказу</h3>
+                    <p>Смазка или диагностическая карта в подарок к каждому заказу</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>AutoGear Pro</h4>
+                    <p>№1 автозапчасти в России. Оригинал и аналог. 50 000+ товаров в наличии.</p>
+                </div>
+                <div>
+                    <h4>Каталог</h4>
+                    <ul>
+                        <li><a href="catalog.html">Все товары</a></li>
+                        <li><a href="#">По маркам авто</a></li>
+                        <li><a href="#">Популярные</a></li>
+                        <li><a href="#">Хиты продаж</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="contacts.html">Контакты</a></li>
+                        <li><a href="#">Доставка и оплата</a></li>
+                        <li><a href="#">Гарантия</a></li>
+                        <li><a href="#">Опт</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Контакты</h4>
+                    <p>📞 8 (800) 123-45-67</p>
+                    <p>✉️ info@autogear.pro</p>
+                    <p>🕒 Пн-Пт 9:00-20:00</p>
+                    <p style="margin-top: 10px;">📍 Челябинск</p>
+                </div>
+            </div>
+            <div class="copyright">© 2026 AutoGear Pro. Все права защищены. <a href="#" style="color: var(--color-primary);">Политика конфиденциальности</a></div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
